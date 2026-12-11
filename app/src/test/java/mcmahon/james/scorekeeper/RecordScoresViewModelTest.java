@@ -46,6 +46,7 @@ public class RecordScoresViewModelTest {
         viewModel.endRound(Arrays.asList(10.0, 20.0));
 
         List<Double> expectedSums = Arrays.asList(10.0, 20.0);
+        verify(scoreSumsObserver).onChanged(Arrays.asList(0.0, 0.0));
         verify(scoreSumsObserver).onChanged(expectedSums);
 
         assert viewModel.getRounds() == 1;
