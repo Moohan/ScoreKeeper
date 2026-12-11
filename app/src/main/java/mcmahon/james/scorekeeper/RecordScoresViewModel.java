@@ -106,12 +106,14 @@ public class RecordScoresViewModel extends ViewModel {
         List<Double> currentSums = scoreSums.getValue();
 
         if (currentScores != null && currentSums != null) {
+            // Publish a fresh totals snapshot instead of mutating the previously emitted value.
+            List<Double> updatedSums = new ArrayList<>(currentSums);
             for (int i = 0; i < numberOfPlayers; i++) {
                 currentScores.get(i).add(roundScores.get(i));
-                currentSums.set(i, currentSums.get(i) + roundScores.get(i));
+                updatedSums.set(i, currentSums.get(i) + roundScores.get(i));
             }
             scores.setValue(currentScores);
-            scoreSums.setValue(currentSums);
+            scoreSums.setValue(updatedSums);
             rounds++;
         }
     }
