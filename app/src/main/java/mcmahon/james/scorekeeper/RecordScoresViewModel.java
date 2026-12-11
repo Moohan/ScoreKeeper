@@ -112,8 +112,8 @@ public class RecordScoresViewModel extends ViewModel {
                 currentScores.get(i).add(roundScores.get(i));
                 updatedSums.set(i, currentSums.get(i) + roundScores.get(i));
             }
-            scores.setValue(currentScores);
             scoreSums.setValue(updatedSums);
+            scores.setValue(currentScores);
             rounds++;
         }
     }
